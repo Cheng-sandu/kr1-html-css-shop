@@ -1,9 +1,7 @@
-/* =========================================================
-   catalog.js — генерация карточек (С КАРТИНКАМИ), поиск, фильтры
-   ========================================================= */
+
 document.addEventListener('DOMContentLoaded', () => {
   const grid = document.querySelector('#products-grid');
-  if (!grid) return; // Если мы не на странице каталога, скрипт просто завершится (без ошибок)
+  if (!grid) return;
 
   const searchInput = document.querySelector('#search-input');
   const categorySelect = document.querySelector('#category-select');
@@ -12,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const emptyEl = document.querySelector('#empty-state');
   const resetBtn = document.querySelector('#reset-filters');
 
-  // Если массив products не найден (например, не подключен data.js), выводим ошибку в консоль
   if (typeof products === 'undefined') {
     console.error('Ошибка: массив products не найден. Проверьте подключение js/data.js');
     return;
@@ -21,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const state = { search: '', category: 'all', sort: 'default' };
 
   function renderCards(list) {
-    grid.innerHTML = ''; // Очищаем контейнер перед новой отрисовкой
+    grid.innerHTML = '';
 
     if (list.length === 0) {
       if (emptyEl) emptyEl.hidden = false;
@@ -34,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const card = document.createElement('article');
       card.classList.add('product-card');
 
-      // 1. Картинка (возвращена)
       const img = document.createElement('img');
       img.src = product.image;
       img.alt = product.title;
@@ -44,12 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
       img.loading = 'lazy';
       card.append(img);
 
-      // 2. Название
       const title = document.createElement('h3');
       title.textContent = product.title;
       card.append(title);
 
-      // 3. Рейтинг и наличие
       const meta = document.createElement('div');
       meta.style.fontSize = '0.85rem';
       meta.style.marginBottom = '8px';
@@ -57,13 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
       meta.textContent = product.isAvailable ? `★ ${product.rating} | В наличии` : `★ ${product.rating} | Нет в наличии`;
       card.append(meta);
 
-      // 4. Цена
       const price = document.createElement('p');
       price.classList.add('price');
       price.textContent = product.price.toLocaleString('ru-RU') + ' ₽';
       card.append(price);
 
-      // 5. Кнопка "Подробнее"
       const detailsBtn = document.createElement('button');
       detailsBtn.type = 'button';
       detailsBtn.classList.add('btn-small');
@@ -75,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       card.append(detailsBtn);
 
-      // 6. Кнопка "В корзину"
       const cartBtn = document.createElement('button');
       cartBtn.type = 'button';
       cartBtn.classList.add('btn-small');
@@ -90,7 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       card.append(cartBtn);
 
-      // 7. Кнопка "Заказать"
       const orderBtn = document.createElement('button');
       orderBtn.type = 'button';
       orderBtn.classList.add('btn-order');
@@ -98,7 +88,6 @@ document.addEventListener('DOMContentLoaded', () => {
       orderBtn.textContent = 'Заказать';
       card.append(orderBtn);
 
-      // Добавляем готовую карточку в сетку
       grid.append(card);
     });
 
@@ -123,7 +112,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCards(result);
   }
 
-  // Вешаем обработчики событий
   if (searchInput) searchInput.addEventListener('input', e => { state.search = e.target.value.trim(); applyFilters(); });
   if (categorySelect) categorySelect.addEventListener('change', e => { state.category = e.target.value; applyFilters(); });
   if (sortSelect) sortSelect.addEventListener('change', e => { state.sort = e.target.value; applyFilters(); });
@@ -138,6 +126,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Первый запуск отрисовки при загрузке страницы
   applyFilters();
 });

@@ -1,9 +1,5 @@
-/* =========================================================
-   modal.js — модальное окно заявки + модальное окно товара
-   ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   
-  // --- Модалка заявки ---
   const orderModal = document.getElementById('orderModal');
   if (orderModal) {
     const form = document.getElementById('orderForm');
@@ -71,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- Модалка товара ---
   const productModal = document.getElementById('productModal');
   if (productModal) {
     const overlay = productModal.querySelector('.modal-overlay');

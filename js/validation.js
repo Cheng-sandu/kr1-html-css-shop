@@ -1,6 +1,3 @@
-/* =========================================================
-   validation.js — валидация форм
-   ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
 
   const orderForm = document.getElementById('orderPageForm');

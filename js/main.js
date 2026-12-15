@@ -1,6 +1,4 @@
-/* =========================================================
-   main.js — бургер-меню, тёмная тема
-   ========================================================= */
+
 document.addEventListener('DOMContentLoaded', () => {
 
   const menuToggle = document.querySelector('.menu-toggle');
