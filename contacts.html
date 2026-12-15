@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniShop — контакты</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AniShop</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="product.html">Товар</a></li>
+          <li><a href="order.html">Заявка</a></li>
+          <li><a href="contacts.html" aria-current="page">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 class="page-title" style="padding:24px 16px 0;">Контакты</h1>
+
+    <div class="container contacts-layout">
+      <section class="contact-card" aria-labelledby="contactsInfoTitle">
+        <h2 id="contactsInfoTitle">Наши контакты</h2>
+        <address>
+          <p><strong>Адрес:</strong> г. Москва, ул. Примерная, д. 1</p>
+          <p><strong>Телефон:</strong> <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+          <p><strong>E-mail:</strong> <a href="mailto:cheng.11.05.sandu@gmail.com">cheng.11.05.sandu@gmail.com</a></p>
+          <p><strong>Часы работы:</strong> ежедневно, 10:00–20:00</p>
+        </address>
+      </section>
+
+      <section class="contact-card" aria-labelledby="feedbackTitle">
+        <h2 id="feedbackTitle">Обратная связь</h2>
+        <form id="feedbackForm" novalidate>
+          <div class="form-group"><label for="cname">Имя <span class="required">*</span></label><input type="text" id="cname" name="name" required minlength="2" maxlength="50" placeholder=" " autocomplete="name"></div>
+          <div class="form-group"><label for="cemail">E-mail <span class="required">*</span></label><input type="email" id="cemail" name="email" required placeholder=" " autocomplete="email"></div>
+          <div class="form-group"><label for="cmessage">Сообщение <span class="required">*</span></label><textarea id="cmessage" name="message" rows="4" required maxlength="1000" placeholder="Ваше сообщение…"></textarea></div>
+          <div class="form-group form-checkbox">
+            <label><input type="checkbox" name="consent" id="cconsent" required> Я согласен на обработку персональных данных <span class="required">*</span></label>
+          </div>
+          <button type="submit" class="btn-submit">Отправить сообщение</button>
+        </form>
+        <div id="feedbackSuccess" class="form-success" role="status" hidden>Сообщение отправлено!</div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 AniShop. Все права защищены.</p>
+      <p>Контакты: <a href="mailto:cheng.11.05.sandu@gmail.com">cheng.11.05.sandu@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

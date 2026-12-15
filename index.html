@@ -3,227 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AniShop — главная страница</title>
+  <title>AniShop — главная</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Перейти к основному содержимому</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="logo">AniShop</a>
-
-      <nav class="main-nav" aria-label="навигация">
+      <a href="index.html" class="logo">AniShop</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
         <ul>
-          <li><a href="#hero">Главная</a></li>
-          <li><a href="#advantages">Преимущества</a></li>
-          <li><a href="#products">Товары</a></li>
-          <li><a href="#aside">О нас</a></li>
-          <li><a href="#footer">Контакты</a></li>
+          <li><a href="index.html" aria-current="page">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="product.html">Товар</a></li>
+          <li><a href="order.html">Заявка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
         </ul>
       </nav>
+      <div class="header-actions" style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+        <button id="theme-toggle" type="button" class="menu-toggle" style="border-color:transparent; font-size:1.2rem;" aria-label="Переключить тему">🌙</button>
+        <a href="cart.html" class="btn-small" style="width:auto; padding:6px 14px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+          Корзина <span id="cart-count" hidden style="background:#fff; color:var(--color-primary-dark); padding:2px 8px; border-radius:10px; font-size:0.8rem; font-weight:bold;">0</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
+    <!-- Приветственный баннер -->
     <section id="hero" class="hero">
-      <div class="container hero-inner">
+      <div class="container">
         <h1>AniShop</h1>
         <p>Здесь вы можете приобрести товары по персонажам популярных игр.</p>
-        <a href="#products" class="btn">Смотреть каталог</a>
+        <a href="catalog.html" class="btn">Смотреть каталог</a>
       </div>
     </section>
 
-    <section id="advantages" class="advantages">
+    <!-- Плашка "Новости и акции" -->
+    <section class="container" style="margin-top: 30px; margin-bottom: 30px;">
+      <div class="sidebar" style="width: 100%; max-width: none; padding: 24px;">
+        <h2 style="text-align: left; margin-bottom: 16px;">Новости и акции</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between;">
+          <div style="flex: 1; min-width: 250px;">
+            <strong style="color: var(--color-primary-dark); display: block; margin-bottom: 4px;">Скидка 15%</strong>
+            <p style="font-size: 0.9rem; color: var(--color-text-muted);">На все брелки до конца недели.</p>
+          </div>
+          <div style="flex: 1; min-width: 250px;">
+            <strong style="color: var(--color-primary-dark); display: block; margin-bottom: 4px;">Новинка</strong>
+            <p style="font-size: 0.9rem; color: var(--color-text-muted);">Поступил в продажу коврик для мышки.</p>
+          </div>
+          <div style="flex: 1; min-width: 250px;">
+            <strong style="color: var(--color-primary-dark); display: block; margin-bottom: 4px;">Бесплатная доставка</strong>
+            <p style="font-size: 0.9rem; color: var(--color-text-muted);">При заказе от 5 000 ₽.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок преимуществ -->
+    <section id="advantages" class="advantages" style="margin-bottom: 60px;">
       <div class="container">
         <h2>Почему выбирают нас</h2>
         <div class="advantages-grid">
-          <article class="advantage-card">
-            <h3>Легкий поиск на сайте</h3>
-            <p>Вам нужно найти только персонажа, товары по каторомц вы хотите и вам будет доступен весь осартимент связанный с ним.</p>
-          </article>
-          <article class="advantage-card">
-            <h3>Поддержка 24/7</h3>
-            <p>Наши специалисты всегда готовы помочь вам определиться с персонажем и товаром.</p>
-          </article>
-          <article class="advantage-card">
-            <h3>Удобная оплата</h3>
-            <p>Оплата картой, наличными или в рассрочку без переплат.</p>
-          </article>
+          <article class="advantage-card"><h3>Легкий поиск</h3><p>Вам нужно найти только персонажа — и весь ассортимент будет доступен.</p></article>
+          <article class="advantage-card"><h3>Поддержка 24/7</h3><p>Наши специалисты всегда готовы помочь определиться с выбором.</p></article>
+          <article class="advantage-card"><h3>Удобная оплата</h3><p>Оплата картой, наличными или в рассрочку без переплат.</p></article>
         </div>
       </div>
     </section>
-
-    <div class="container content-layout">
-      <section id="products" class="products">
-        <h2>Сяо</h2>
-        <div class="products-grid">
-          
-          <!-- 1. Брелок (файл xiao_.jpg) -->
-          <article class="product-card">
-            <img src="images/xiao_.jpg" alt="Брелок Сяо" class="product-image" width="400" height="400" loading="lazy">
-            <h3>Брелок Сяо</h3>
-            <p class="price">200 ₽</p>
-            <button class="btn-small">В корзину</button>
-            <button type="button" class="btn-order" data-product="Брелок Сяо">
-              Заказать
-            </button>
-          </article>
-
-          <!-- 2. Крушка (файл xiaao_glass.webp) -->
-          <article class="product-card">
-            <img src="images/xiaao_glass.webp" alt="Крушка Сяо" class="product-image" width="400" height="400" loading="lazy">
-            <h3>Крушка Сяо</h3>
-            <p class="price">500 ₽</p>
-            <button class="btn-small">В корзину</button>
-            <button type="button" class="btn-order" data-product="Крушка Сяо">
-              Заказать
-            </button>
-          </article>
-
-          <!-- 3. Кукла (файл xiao_doll.jpg) -->
-          <article class="product-card">
-            <img src="images/xiao_doll.jpg" alt="Кукла Сяо" class="product-image" width="400" height="400" loading="lazy">
-            <h3>Кукла Сяо</h3>
-            <p class="price">2 500 ₽</p>
-            <button class="btn-small">В корзину</button>
-            <button type="button" class="btn-order" data-product="Кукла Сяо">
-              Заказать
-            </button>
-          </article>
-
-          <!-- 4. Стенд (файл xiao_stend.jpg) -->
-          <article class="product-card">
-            <img src="images/xiao_stend.jpg" alt="Акриловый Стенд Сяо" class="product-image" width="400" height="400" loading="lazy">
-            <h3>Акриловый Стенд Сяо</h3>
-            <p class="price">1 500 ₽</p>
-            <button class="btn-small">В корзину</button>
-            <button type="button" class="btn-order" data-product="Акриловый Стенд Сяо">
-              Заказать
-            </button>
-          </article>
-          
-        </div>
-      </section>
-
-      <aside id="aside" class="sidebar">
-        <h2>Новости и акции</h2>
-        <ul class="sidebar-list">
-          <li>
-            <strong>Скидка 15%</strong>
-            <p>На все брелки до конца недели.</p>
-          </li>
-          <li>
-            <strong>Новинка</strong>
-            <p>Поступил в продажу коврик для мышки.</p>
-          </li>
-          <li>
-            <strong>Бесплатная доставка</strong>
-            <p>При заказе от 5 000 ₽.</p>
-          </li>
-        </ul>
-      </aside>
-    </div>
   </main>
 
   <footer id="footer" class="site-footer">
     <div class="container">
       <p>&copy; 2024 AniShop. Все права защищены.</p>
-      <p>Контакты: cheng.11.05.sandu@gmail.com</p>
+      <p>Контакты: <a href="mailto:cheng.11.05.sandu@gmail.com">cheng.11.05.sandu@gmail.com</a></p>
     </div>
   </footer>
 
-<div class="modal" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
-  <div class="modal-overlay" data-close-modal></div>
-
-  <div class="modal-content">
-    <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">&times;</button>
-
-    <h2 id="orderModalTitle">Оформление заявки</h2>
-    <p class="modal-subtitle">Оставьте свои данные — мы свяжемся с вами.</p>
-
-    <form id="orderForm" novalidate>
-      <input type="hidden" name="product" id="productField" value="">
-
-      <div class="form-group">
-        <label for="name">Имя <span class="required">*</span></label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          required
-          minlength="2"
-          maxlength="50"
-          placeholder=" "
-          autocomplete="name">
-      </div>
-
-      <div class="form-group">
-        <label for="email">E-mail <span class="required">*</span></label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          placeholder=" "
-          autocomplete="email">
-      </div>
-
-      <div class="form-group">
-        <label for="phone">Телефон <span class="required">*</span></label>
-        <input
-          type="tel"
-          id="phone"
-          name="phone"
-          required
-          pattern="\+?[0-9\s\-\(\)]{10,20}"
-          placeholder="+7 "
-          autocomplete="tel">
-      </div>
-
-      <div class="form-group">
-        <label for="date">Дата <span class="required">*</span></label>
-        <input
-          type="date"
-          id="date"
-          name="date"
-          required>
-      </div>
-
-      <div class="form-group">
-        <label for="topic">Тема / товар <span class="required">*</span></label>
-        <select id="topic" name="topic" required>
-          <option value="">— выберите товар —</option>
-          <option value="Брелок Сяо">Брелок Сяо</option>
-          <option value="Крушка Сяо">Крушка Сяо</option>
-          <option value="Кукла Сяо">Кукла Сяо</option>
-          <option value="Акриловый Стенд Сяо">Акриловый Стенд Сяо</option>
-          <option value="Другое">Другое</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="comment">Комментарий</label>
-        <textarea
-          id="comment"
-          name="comment"
-          rows="3"
-          maxlength="500"
-          placeholder="Дополнительная информация…"></textarea>
-      </div>
-
-      <div class="form-group form-checkbox">
-        <label>
-          <input type="checkbox" name="consent" id="consent" required>
-          Я согласен на обработку персональных данных
-          <span class="required">*</span>
-        </label>
-      </div>
-
-      <button type="submit" class="btn-submit">Отправить заявку</button>
-    </form>
+  <!-- Модалка заявки (оставлена на случай, если понадобится) -->
+  <div class="modal" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-content">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">&times;</button>
+      <h2 id="orderModalTitle">Оформление заявки</h2>
+      <p class="modal-subtitle">Оставьте свои данные — мы свяжемся с вами.</p>
+      <form id="orderForm" novalidate>
+        <input type="hidden" name="product" id="productField" value="">
+        <div class="form-group"><label for="name">Имя <span class="required">*</span></label><input type="text" id="name" name="name" required minlength="2" maxlength="50" placeholder=" " autocomplete="name"></div>
+        <div class="form-group"><label for="email">E-mail <span class="required">*</span></label><input type="email" id="email" name="email" required placeholder=" " autocomplete="email"></div>
+        <div class="form-group"><label for="phone">Телефон <span class="required">*</span></label><input type="tel" id="phone" name="phone" required pattern="\+?[0-9\s\-\(\)]{10,20}" placeholder="+7 " autocomplete="tel"></div>
+        <div class="form-group"><label for="date">Дата <span class="required">*</span></label><input type="date" id="date" name="date" required></div>
+        <div class="form-group">
+          <label for="topic">Тема / товар <span class="required">*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="">— выберите товар —</option>
+            <option value="Брелок Сяо">Брелок Сяо</option>
+            <option value="Кружка Сяо">Кружка Сяо</option>
+            <option value="Кукла Сяо">Кукла Сяо</option>
+            <option value="Акриловый стенд Сяо">Акриловый стенд Сяо</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="comment">Комментарий</label><textarea id="comment" name="comment" rows="3" maxlength="500" placeholder="Дополнительная информация…"></textarea></div>
+        <div class="form-group form-checkbox">
+          <label><input type="checkbox" name="consent" id="consent" required> Я согласен на обработку персональных данных <span class="required">*</span></label>
+        </div>
+        <button type="submit" class="btn-submit">Отправить заявку</button>
+      </form>
+    </div>
   </div>
-</div>
-
-<script src="js/main.js"></script>
+  
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

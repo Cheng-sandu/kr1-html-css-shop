@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniShop — оформление заявки</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AniShop</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="product.html">Товар</a></li>
+          <li><a href="order.html" aria-current="page">Заявка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding:32px 16px; max-width:760px;">
+      <h1 style="text-align:center; margin-bottom:24px;">Оформление заявки</h1>
+      <p style="text-align:center; margin-bottom:24px; color:var(--color-text-muted);">Заполните форму — мы свяжемся с вами в течение дня.</p>
+
+      <form id="orderPageForm" novalidate class="contact-card">
+        <div class="form-row">
+          <div class="form-group"><label for="name">Имя <span class="required">*</span></label><input type="text" id="name" name="name" required minlength="2" maxlength="50" placeholder=" " autocomplete="name"></div>
+          <div class="form-group"><label for="email">E-mail <span class="required">*</span></label><input type="email" id="email" name="email" required placeholder=" " autocomplete="email"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label for="phone">Телефон <span class="required">*</span></label><input type="tel" id="phone" name="phone" required pattern="\+?[0-9\s\-\(\)]{10,20}" placeholder="+7 " autocomplete="tel"></div>
+          <div class="form-group"><label for="date">Дата <span class="required">*</span></label><input type="date" id="date" name="date" required></div>
+        </div>
+        <div class="form-group">
+          <label for="topic">Тема / товар <span class="required">*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="">— выберите товар —</option>
+            <option value="Брелок Сяо">Брелок Сяо</option>
+            <option value="Кружка Сяо">Кружка Сяо</option>
+            <option value="Кукла Сяо">Кукла Сяо</option>
+            <option value="Акриловый стенд Сяо">Акриловый стенд Сяо</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="comment">Комментарий</label><textarea id="comment" name="comment" rows="4" maxlength="500" placeholder="Дополнительная информация…"></textarea></div>
+        <div class="form-group form-checkbox">
+          <label><input type="checkbox" name="consent" id="consent" required> Я согласен на обработку персональных данных <span class="required">*</span></label>
+        </div>
+        <button type="submit" class="btn-submit">Отправить заявку</button>
+      </form>
+      <div id="orderPageSuccess" class="form-success" role="status" hidden>Форма успешно отправлена!</div>
+    </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 AniShop. Все права защищены.</p>
+      <p>Контакты: <a href="mailto:cheng.11.05.sandu@gmail.com">cheng.11.05.sandu@gmail.com</a></p>
+    </div>
+  </footer>
+    <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

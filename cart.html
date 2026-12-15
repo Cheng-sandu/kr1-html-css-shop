@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniShop — корзина</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AniShop</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="product.html">Товар</a></li>
+          <li><a href="order.html">Заявка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+        <button id="theme-toggle" type="button" class="menu-toggle" style="border-color:transparent; font-size:1.2rem;" aria-label="Переключить тему">🌙</button>
+        <a href="cart.html" class="btn-small" style="width:auto; padding:6px 14px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+          Корзина <span id="cart-count" hidden style="background:#fff; color:var(--color-primary-dark); padding:2px 8px; border-radius:10px; font-size:0.8rem; font-weight:bold;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding:32px 16px; max-width:900px;">
+      <h1 style="text-align:center; margin-bottom:24px;">Корзина</h1>
+
+      <div id="cart-empty" class="contact-card" style="text-align:center;">
+        <h2>Корзина пуста</h2>
+        <p>Добавьте товары из каталога.</p>
+        <a href="catalog.html" class="btn-small" style="display:inline-block; margin-top:16px; width:auto; padding:8px 20px; text-decoration:none;">Перейти в каталог</a>
+      </div>
+
+      <div id="cart-content" hidden>
+        <div id="cart-items" style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;"></div>
+
+        <form id="promo-form" style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+          <input type="text" id="promo-input" placeholder="Промокод (SALE10)" style="flex:1; min-width:200px; padding:10px 12px; border:1px solid var(--color-border); border-radius:var(--radius-md); font-size:16px;">
+          <button type="submit" class="btn-small" style="width:auto; padding:10px 20px;">Применить</button>
+        </form>
+        <p id="promo-message" style="margin-bottom:16px; font-weight:bold;"></p>
+
+        <div class="contact-card" style="background:var(--color-surface); padding:20px; border-radius:var(--radius-lg);">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+            <span>Сумма:</span><span id="cart-subtotal">0 ₽</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px; color:var(--color-primary-dark);">
+            <span>Скидка:</span><span id="cart-discount">0 ₽</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:1.3rem; font-weight:bold; border-top:1px solid var(--color-border); padding-top:12px; margin-top:8px;">
+            <span>Итого:</span><span id="cart-total">0 ₽</span>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;">
+          <a href="catalog.html" class="btn-small" style="width:auto; padding:10px 20px; text-decoration:none; background:var(--color-surface-alt); color:var(--color-text);">Продолжить покупки</a>
+          <button id="cart-clear" type="button" class="btn-small" style="width:auto; padding:10px 20px; background:var(--color-error);">Очистить корзину</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 AniShop. Все права защищены.</p>
+      <p>Контакты: <a href="mailto:cheng.11.05.sandu@gmail.com">cheng.11.05.sandu@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniShop — Брелок Сяо</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AniShop</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="product.html" aria-current="page">Товар</a></li>
+          <li><a href="order.html">Заявка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="product-detail">
+        <div>
+          <img src="images/xiao_.jpg" alt="Брелок Сяо — крупный план" class="product-detail-image" width="600" height="600" decoding="async">
+        </div>
+        <div>
+          <h1>Брелок Сяо</h1>
+          <p class="price">200 ₽</p>
+          <p>Металлический брелок с изображением персонажа Сяо из игры Genshin Impact. Подходит для ключей, рюкзака или сумки.</p>
+          <p style="margin-top:16px;"><button type="button" class="btn-order" data-product="Брелок Сяо">Заказать</button></p>
+
+          <h2 style="margin-top:24px; font-size:var(--text-lg);">Характеристики</h2>
+          <div class="table-wrapper" style="margin-top:12px;">
+            <table class="product-table">
+              <caption style="position:absolute;left:-9999px;">Характеристики товара</caption>
+              <thead>
+                <tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="Материал">Цинковый сплав</td><td data-label="Параметр">Материал</td></tr>
+                <tr><td data-label="Размер">40 × 40 мм</td><td data-label="Параметр">Размер</td></tr>
+                <tr><td data-label="Вес">25 г</td><td data-label="Параметр">Вес</td></tr>
+                <tr><td data-label="Персонаж">Сяо</td><td data-label="Параметр">Персонаж</td></tr>
+                <tr><td data-label="Страна">Китай</td><td data-label="Параметр">Страна производства</td></tr>
+                <tr><td data-label="Гарантия">14 дней</td><td data-label="Параметр">Гарантия</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 AniShop. Все права защищены.</p>
+      <p>Контакты: <a href="mailto:cheng.11.05.sandu@gmail.com">cheng.11.05.sandu@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <div class="modal" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-content">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">&times;</button>
+      <h2 id="orderModalTitle">Оформление заявки</h2>
+      <p class="modal-subtitle">Оставьте свои данные — мы свяжемся с вами.</p>
+      <form id="orderForm" novalidate>
+        <input type="hidden" name="product" id="productField" value="">
+        <div class="form-group"><label for="name">Имя <span class="required">*</span></label><input type="text" id="name" name="name" required minlength="2" maxlength="50" placeholder=" " autocomplete="name"></div>
+        <div class="form-group"><label for="email">E-mail <span class="required">*</span></label><input type="email" id="email" name="email" required placeholder=" " autocomplete="email"></div>
+        <div class="form-group"><label for="phone">Телефон <span class="required">*</span></label><input type="tel" id="phone" name="phone" required pattern="\+?[0-9\s\-\(\)]{10,20}" placeholder="+7 " autocomplete="tel"></div>
+        <div class="form-group"><label for="date">Дата <span class="required">*</span></label><input type="date" id="date" name="date" required></div>
+        <div class="form-group">
+          <label for="topic">Тема / товар <span class="required">*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="">— выберите товар —</option>
+            <option value="Брелок Сяо">Брелок Сяо</option>
+            <option value="Кружка Сяо">Кружка Сяо</option>
+            <option value="Кукла Сяо">Кукла Сяо</option>
+            <option value="Акриловый стенд Сяо">Акриловый стенд Сяо</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="comment">Комментарий</label><textarea id="comment" name="comment" rows="3" maxlength="500" placeholder="Дополнительная информация…"></textarea></div>
+        <div class="form-group form-checkbox">
+          <label><input type="checkbox" name="consent" id="consent" required> Я согласен на обработку персональных данных <span class="required">*</span></label>
+        </div>
+        <button type="submit" class="btn-submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

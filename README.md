@@ -1,4 +1,4 @@
-# kr1-html-css-shop
+# kr2-html-css-shop
 ## AniShop - учебный проект
 ## Описание
 Статическая HTML-страница 

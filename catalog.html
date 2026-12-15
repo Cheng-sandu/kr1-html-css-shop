@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AniShop — каталог</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">AniShop</a>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">&#9776;</button>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html" aria-current="page">Каталог</a></li>
+          <li><a href="product.html">Товар</a></li>
+          <li><a href="order.html">Заявка</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+        <button id="theme-toggle" type="button" class="menu-toggle" style="border-color:transparent; font-size:1.2rem;" aria-label="Переключить тему">🌙</button>
+        <a href="cart.html" class="btn-small" style="width:auto; padding:6px 14px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+          Корзина <span id="cart-count" hidden style="background:#fff; color:var(--color-primary-dark); padding:2px 8px; border-radius:10px; font-size:0.8rem; font-weight:bold;">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1 class="page-title" style="padding:24px 16px 0; text-align: center;">Каталог товаров</h1>
+
+    <div class="container catalog-layout">
+      <aside class="filter-panel" aria-labelledby="filterTitle">
+        <h2 id="filterTitle">Поиск и фильтры</h2>
+        <div class="form-group">
+          <label for="search-input">Поиск по названию</label>
+          <input type="search" id="search-input" placeholder="Введите название...">
+        </div>
+        <div class="form-group">
+          <label for="category-select">Категория</label>
+          <select id="category-select">
+            <option value="all">Все категории</option>
+            <option value="breloki">Брелоки</option>
+            <option value="kruzhki">Кружки</option>
+            <option value="kukly">Куклы</option>
+            <option value="stendy">Стенды</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="sort-select">Сортировка</label>
+          <select id="sort-select">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Цена: по возрастанию</option>
+            <option value="price-desc">Цена: по убыванию</option>
+            <option value="title-asc">Название: А-Я</option>
+            <option value="title-desc">Название: Я-А</option>
+          </select>
+        </div>
+        <button id="reset-filters" type="button" class="btn-small">Сбросить фильтры</button>
+      </aside>
+
+      <section aria-label="Список товаров" style="min-width:0;">
+        <p id="products-count" style="margin-bottom:16px; font-weight:bold; color:var(--color-primary-dark); font-size: 1.2rem;"></p>
+        
+        <div class="products-grid" id="products-grid"></div>
+
+        <div id="empty-state" class="contact-card" hidden style="text-align:center;">
+          <h2>Ничего не найдено</h2>
+          <p>Попробуйте изменить поисковый запрос или выбрать другую категорию.</p>
+          <button type="button" class="btn-small" onclick="document.getElementById('reset-filters').click()" style="margin-top:12px; width:auto; display:inline-block;">Сбросить фильтры</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 AniShop. Все права защищены.</p>
+      <p>Контакты: <a href="mailto:cheng.11.05.sandu@gmail.com">cheng.11.05.sandu@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <!-- Модалка заявки -->
+  <div class="modal" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-overlay" data-close-modal></div>
+    <div class="modal-content">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">&times;</button>
+      <h2 id="orderModalTitle">Оформление заявки</h2>
+      <p class="modal-subtitle">Оставьте свои данные — мы свяжемся с вами.</p>
+      <form id="orderForm" novalidate>
+        <input type="hidden" name="product" id="productField" value="">
+        <div class="form-group"><label for="name">Имя <span class="required">*</span></label><input type="text" id="name" name="name" required minlength="2" maxlength="50" placeholder=" " autocomplete="name"></div>
+        <div class="form-group"><label for="email">E-mail <span class="required">*</span></label><input type="email" id="email" name="email" required placeholder=" " autocomplete="email"></div>
+        <div class="form-group"><label for="phone">Телефон <span class="required">*</span></label><input type="tel" id="phone" name="phone" required pattern="\+?[0-9\s\-\(\)]{10,20}" placeholder="+7 " autocomplete="tel"></div>
+        <div class="form-group"><label for="date">Дата <span class="required">*</span></label><input type="date" id="date" name="date" required></div>
+        <div class="form-group">
+          <label for="topic">Тема / товар <span class="required">*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="">— выберите товар —</option>
+            <option value="Брелок Сяо">Брелок Сяо</option>
+            <option value="Кружка Сяо">Кружка Сяо</option>
+            <option value="Кукла Сяо">Кукла Сяо</option>
+            <option value="Акриловый стенд Сяо">Акриловый стенд Сяо</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="comment">Комментарий</label><textarea id="comment" name="comment" rows="3" maxlength="500" placeholder="Дополнительная информация…"></textarea></div>
+        <div class="form-group form-checkbox">
+          <label><input type="checkbox" name="consent" id="consent" required> Я согласен на обработку персональных данных <span class="required">*</span></label>
+        </div>
+        <button type="submit" class="btn-submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модалка товара -->
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button type="button" class="modal-close" data-close-product aria-label="Закрыть">&times;</button>
+      <h2 id="pm-title"></h2>
+      <p class="modal-subtitle" id="pm-category"></p>
+      <p class="price" id="pm-price" style="font-size:1.3rem;"></p>
+      <p id="pm-desc" style="margin:12px 0;"></p>
+      <button id="pm-add" type="button" class="btn-submit">В корзину</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
